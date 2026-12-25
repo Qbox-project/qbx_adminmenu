@@ -267,7 +267,7 @@ end)
 
 lib.registerMenu({
     id = 'qbx_adminmenu_player_extra_menu',
-    title = locale('player_options.label2'),
+    title = locale('player_options.label3'),
     position = 'top-right',
     onClose = function(keyPressed)
         CloseMenu(false, keyPressed, ('qbx_adminmenu_player_menu_%s'):format(selectedPlayer?.id))
