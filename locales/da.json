@@ -142,7 +142,8 @@
     },
     "extra": {
 
-    },    
+    }
+    },
     "report_options": {
       "label1": "Rapport ID: %s | afsender: %s",
       "desc1": "Klik for at se rapportmuligheder"
@@ -165,5 +166,4 @@
       "no_report_reply": "Svar kunne ikke sendes på grund af manglende besked",
       "no_reports": "ingen afv. rapporter indlæst"
       }
-    }
 }
