@@ -2,7 +2,7 @@
 	"title": {
 		"admin_menu": "Opzioni Admin",
 		"dev_menu": "Menu Developer",
-		"main_menu": "Admin Menu",
+		"main_menu": "Menu Admin",
 		"players_menu": "Giocatori Online",
 		"server_menu": "Gestione Server",
 		"reports_menu": "Segnalazioni"
@@ -39,7 +39,7 @@
 		"label8": "Cambia modello Ped",
 		"desc8": "Cambia il tuo aspetto",
 		"value8_1": "Cambia Ped",
-		"value8_2": "Reset Ped",
+		"value8_2": "Resetta Ped",
 		"input8label": "Nome del Ped",
 		"input8placeholder": "a_m_m_soucent_04",
 		"label9": "Munizioni Infinite",
@@ -47,7 +47,7 @@
 		"label10": "Dai Tutte le Armi",
 		"desc10": "Fornisce ogni arma in quella categoria",
 		"value10_1": "Pistole",
-		"value10_2": "Smg",
+		"value10_2": "Mitragliette",
 		"value10_3": "Fucili a Pompa",
 		"value10_4": "Fucili d'Assalto",
 		"value10_5": "Mitragliatrici leggera",
