@@ -4,7 +4,8 @@
     "admin_menu": "Options Admin",
     "server_menu": "Gérer Serveur",
     "dev_menu": "Options Developpeur",
-    "players_menu": "Joueurs En Ligne"
+    "players_menu": "Joueurs En Ligne",
+    "reports_menu": "Signalements"
   },
   "main_options": {
     "label1": "Options Admin",
@@ -16,7 +17,9 @@
     "label4": "Vehicules",
     "desc4": "Tout ce qui concerne les véhicules",
     "label5": "Options Developpeur",
-    "desc5": "Des actions pratiques pour un développeur"
+    "desc5": "Des actions pratiques pour un développeur",
+    "label6": "Signalements en attente",
+    "desc6": "Gérer les signalements en attente"
   },
   "admin_options": {
     "label1": "Noclip",
@@ -143,7 +146,14 @@
   },
   "success": {
     "blips_activated": "Blips activatés",
-    "names_activated": "Noms activatés"
+    "names_activated": "Noms activatés",
+    "coords_copied": "Coordonnées copiées dans le presse-papier",
+    "heading_copied": "Heading copié dans le presse-papier",
+    "report_sent": "Le signalement a été envoyé",
+    "new_report": "Un nouveau signalement a été reçu",
+    "sent_report_reply": "Votre réponse a été envoyée",
+    "report_load": "%s signalement(s) chargé(s)",
+    "report_claimed_by": "Le signalement #%s a été pris en charge par %s"
   },
   "error": {
     "no_perms": "Vous n'avez pas la permission de faire cela",
@@ -151,6 +161,13 @@
     "names_deactivated": "Noms désactivatés",
     "stash_not_found": "Il n'existe aucun stockage portant ce nom",
     "player_not_online": "Ce joueur n'est pas en ligne",
-    "inventory_unavailable": "Cet inventaire ne peut pas être ouvert pour le moment, il est peut-être utilisé"
+    "inventory_unavailable": "Cet inventaire ne peut pas être ouvert pour le moment, il est peut-être utilisé",
+    "no_report_reply": "La réponse n'a pas pu être envoyée car il n'y a pas de message",
+    "no_reports": "Aucun signalement en attente à charger",
+    "not_optin": "Vous n'êtes pas inscrit au service d'administration. (/optin pour basculer)"
+  },
+  "report_options": {
+    "label1": "ID du signalement : %s | Expéditeur : %s",
+    "desc1": "Cliquez pour voir les options du signalement"
   }
 }

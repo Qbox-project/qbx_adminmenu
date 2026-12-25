@@ -4,7 +4,8 @@
     "admin_menu": "Opciones de admin",
     "server_menu": "Manejar servidor",
     "dev_menu": "Opciones de desarrollador",
-    "players_menu": "Jugadores en línea"
+    "players_menu": "Jugadores en línea",
+    "reports_menu": "Reportes"
   },
   "main_options": {
     "label1": "Opciones de admin",
@@ -16,7 +17,9 @@
     "label4": "Vehículos",
     "desc4": "Todo sobre vehículos aquí",
     "label5": "Opciones de desarrollador",
-    "desc5": "Opciones que son útiles para los desarrolladores"
+    "desc5": "Opciones que son útiles para los desarrolladores",
+    "label6": "Reportes pendientes",
+    "desc6": "Gestiona los reportes pendientes"
   },
   "admin_options": {
     "label1": "Noclip",
@@ -145,7 +148,12 @@
     "blips_activated": "Blips activados",
     "names_activated": "Names activados",
     "coords_copied": "Coordenadas copiadas al portapapeles",
-    "heading_copied": "Dirección copiada al portapapeles"
+    "heading_copied": "Dirección copiada al portapapeles",
+    "report_sent": "El reporte ha sido enviado",
+    "new_report": "Se ha recibido un nuevo reporte",
+    "sent_report_reply": "Tu respuesta ha sido enviada",
+    "report_load": "%s reporte(s) cargado(s)",
+    "report_claimed_by": "El reporte #%s fue asignado a %s"
   },
   "error": {
     "no_perms": "No tienes permiso para hacer esto",
@@ -153,6 +161,13 @@
     "names_deactivated": "Names deactivados",
     "stash_not_found": "No existe ningún escondite con ese nombre",
     "player_not_online": "Este jugador no está en línea",
-    "inventory_unavailable": "Este inventario no se puede abrir ahora mismo, puede que esté en uso"
+    "inventory_unavailable": "Este inventario no se puede abrir ahora mismo, puede que esté en uso",
+    "no_report_reply": "No se pudo enviar la respuesta porque no hay mensaje",
+    "no_reports": "No hay reportes pendientes que cargar",
+    "not_optin": "No estás activo en el servicio de administración. (/optin para cambiar)"
+  },
+  "report_options": {
+    "label1": "ID del reporte: %s | Remitente: %s",
+    "desc1": "Haz clic para ver las opciones del reporte"
   }
 }

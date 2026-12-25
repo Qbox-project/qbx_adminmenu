@@ -167,6 +167,7 @@
     "no_reports": "Keine ausstehenden Reports zum Laden",
     "stash_not_found": "Es gibt keinen Stash mit diesem Namen",
     "player_not_online": "Dieser Spieler ist nicht online",
-    "inventory_unavailable": "Dieses Inventar lässt sich gerade nicht öffnen, vielleicht wird es benutzt"
+    "inventory_unavailable": "Dieses Inventar lässt sich gerade nicht öffnen, vielleicht wird es benutzt",
+    "not_optin": "Du bist nicht für den Admin-Dienst angemeldet. (/optin zum Umschalten)"
   }
 }

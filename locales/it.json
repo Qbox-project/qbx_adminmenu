@@ -4,7 +4,8 @@
 		"dev_menu": "Menu Developer",
 		"main_menu": "Admin Menu",
 		"players_menu": "Giocatori Online",
-		"server_menu": "Gestione Server"
+		"server_menu": "Gestione Server",
+		"reports_menu": "Segnalazioni"
 	},
 	"main_options": {
 		"label1": "Opzioni Admin",
@@ -16,7 +17,9 @@
 		"label4": "Veicoli",
 		"desc4": "Tutto sui veicoli",
 		"label5": "Opzioni Developer",
-		"desc5": "Opzioni utili per un dev"
+		"desc5": "Opzioni utili per un dev",
+		"label6": "Segnalazioni in sospeso",
+		"desc6": "Gestisci le segnalazioni in sospeso"
 	},
 	"admin_options": {
 		"label1": "Noclip",
@@ -141,7 +144,12 @@
 		"blips_activated": "Blip attivati",
 		"names_activated": "Nomi attivati",
 		"coords_copied": "Coordinate copiate negli appunti",
-		"heading_copied": "Heading copiato negli appunti"
+		"heading_copied": "Heading copiato negli appunti",
+		"report_sent": "La segnalazione è stata inviata",
+		"new_report": "È stata ricevuta una nuova segnalazione",
+		"sent_report_reply": "La tua risposta è stata inviata",
+		"report_load": "%s segnalazione/i caricata/e",
+		"report_claimed_by": "La segnalazione #%s è stata presa in carico da %s"
 	},
 	"error": {
 		"no_perms": "Non hai il permesso per farlo",
@@ -149,6 +157,13 @@
 		"names_deactivated": "Nomi disattivati",
 		"stash_not_found": "Non esiste nessuna scorta con questo nome",
 		"player_not_online": "Questo giocatore non è online",
-		"inventory_unavailable": "Questo inventario non può essere aperto in questo momento, potrebbe essere in uso"
+		"inventory_unavailable": "Questo inventario non può essere aperto in questo momento, potrebbe essere in uso",
+		"no_report_reply": "Impossibile inviare la risposta perché non c'è alcun messaggio",
+		"no_reports": "Nessuna segnalazione in sospeso da caricare",
+		"not_optin": "Non sei attivo nel servizio admin. (/optin per cambiare)"
+	},
+	"report_options": {
+		"label1": "ID segnalazione: %s | Mittente: %s",
+		"desc1": "Clicca per vedere le opzioni della segnalazione"
 	}
 }

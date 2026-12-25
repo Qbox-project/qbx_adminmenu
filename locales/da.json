@@ -156,8 +156,8 @@
       "report_sent": "Rapport er blevet sendt",
       "new_report": "En ny rapport er modtaget",
       "sent_report_reply": "Dit svar er sendt",
-      "report_load": "%s report(s) loaded",
-      "report_claimed_by": "Report #%s was claimed by %s"
+      "report_load": "%s rapport(er) indlæst",
+      "report_claimed_by": "Rapport #%s blev taget af %s"
       },
       "error": {
       "no_perms": "Du har ikke tilladelse til at gøre dette",
@@ -167,6 +167,7 @@
       "no_reports": "ingen afv. rapporter indlæst",
       "stash_not_found": "Der findes ingen stash med dette navn",
       "player_not_online": "Denne spiller er ikke online",
-      "inventory_unavailable": "Dette inventar kan ikke åbnes lige nu, det er måske i brug"
+      "inventory_unavailable": "Dette inventar kan ikke åbnes lige nu, det er måske i brug",
+      "not_optin": "Du er ikke tilmeldt admin-tjeneste. (/optin for at skifte)"
       }
 }
