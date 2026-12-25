@@ -6,15 +6,20 @@ local reportsCount = 0
 
 REPORTS = {}
 
+--- Checks if the player has to use /optin first. Only admins can do that, so nobody else has to
+--- @param source number - The player's ID
+--- @return boolean
+function NeedsOptin(source)
+    return source ~= 0 and IsPlayerAceAllowed(source, 'admin') and not exports.qbx_core:IsOptin(source)
+end
+
 --- Trigger something on players who have the passed permission
 --- @param permission string - The required permission
 --- @param cb function - The function, will return player object as parameter
 function OnAdmin(permission, cb)
     for k, v in pairs(exports.qbx_core:GetQBPlayers()) do
-        if IsPlayerAceAllowed(k, permission) then
-            if exports.qbx_core:IsOptin(k) then
-                cb(v)
-            end
+        if IsPlayerAceAllowed(k, permission) and not NeedsOptin(k) then
+            cb(v)
         end
     end
 end
@@ -55,7 +60,7 @@ end
 
 RegisterNetEvent('qbx_admin:server:sendReply', function(report, message)
     if not IsPlayerAceAllowed(source, config.commandPerms.reportReply) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
     if type(report) ~= 'table' or type(report.id) ~= 'number' or type(message) ~= 'string' then return end
 
     message = message:sub(1, 500)
@@ -81,7 +86,7 @@ end)
 
 RegisterNetEvent('qbx_admin:server:deleteReport', function(report)
     if not IsPlayerAceAllowed(source, config.commandPerms.reportReply) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
     if type(report) ~= 'table' or type(report.id) ~= 'number' then return end
 
     for k, v in pairs(REPORTS) do
@@ -127,7 +132,7 @@ local generalOptions = {
 }
 RegisterNetEvent('qbx_admin:server:playerOptionsGeneral', function(selected, selectedPlayer, input)
     if not IsPlayerAceAllowed(source, config.eventPerms.playerOptionsGeneral) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     selected = tonumber(selected)
     local option = selected and generalOptions[selected]
@@ -156,14 +161,14 @@ end
 local administrationOptions = {
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.kick) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-        if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+        if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
         if type(input) ~= 'string' or not input:find('%S') then exports.qbx_core:Notify(source, locale('error.no_reason'), 'error') return end
 
         DropPlayer(selectedPlayer.id, input:sub(1, 500))
     end,
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.ban) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-        if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+        if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
         if type(input) ~= 'table' or type(input[1]) ~= 'string' or not input[1]:find('%S') then exports.qbx_core:Notify(source, locale('error.no_reason'), 'error') return end
 
         local hours = getBanDuration(input[2])
@@ -182,7 +187,7 @@ local administrationOptions = {
     end,
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.changePerms) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-        if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+        if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
         local allowedPermissions = {remove = true, mod = true, admin = true, god = true}
         if not allowedPermissions[input] then return end
@@ -261,7 +266,7 @@ local playerDataOptions = {
 }
 RegisterNetEvent('qbx_admin:server:changePlayerData', function(selected, selectedPlayer, input)
     if not IsPlayerAceAllowed(source, config.eventPerms.changePlayerData) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     local option = type(selected) == 'string' and playerDataOptions[selected]
     local targetId = type(selectedPlayer) == 'table' and tonumber(selectedPlayer.id)
@@ -278,7 +283,7 @@ end)
 
 RegisterNetEvent('qbx_admin:server:giveAllWeapons', function(weaponType, playerID)
     if not IsPlayerAceAllowed(source, config.eventPerms.giveAllWeapons) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     local weapons = type(weaponType) == 'string' and config.weaponList[weaponType]
     local target = exports.qbx_core:GetPlayer(tonumber(playerID) or source)
@@ -292,7 +297,7 @@ end)
 RegisterNetEvent('qbx_admin:server:openStash', function(name)
     local src = source
     if not IsPlayerAceAllowed(src, config.eventPerms.openStash or 'admin') then exports.qbx_core:Notify(src, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(src) then exports.qbx_core:Notify(src, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(src) then exports.qbx_core:Notify(src, locale('error.not_optin'), 'error') return end
 
     local player = exports.qbx_core:GetPlayer(src)
     if not player or type(name) ~= 'string' then return end
@@ -306,7 +311,7 @@ end)
 RegisterNetEvent('qbx_admin:server:openInventory', function(playerId)
     local src = source
     if not IsPlayerAceAllowed(src, config.eventPerms.openInventory or 'admin') then exports.qbx_core:Notify(src, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(src) then exports.qbx_core:Notify(src, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(src) then exports.qbx_core:Notify(src, locale('error.not_optin'), 'error') return end
     if type(playerId) ~= 'number' then return end
     if not exports.qbx_core:GetPlayer(playerId) then exports.qbx_core:Notify(src, locale('error.player_not_online'), 'error') return end
 
@@ -320,7 +325,7 @@ end)
 
 lib.callback.register('qbx_admin:callback:getradiolist', function(source, frequency)
     if not IsPlayerAceAllowed(source, config.eventPerms.getRadioList) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     frequency = tonumber(frequency)
     if not frequency or frequency ~= frequency or frequency < 0 or frequency > 1000 then return end
@@ -342,7 +347,7 @@ end)
 
 lib.callback.register('qbx_admin:server:getPlayers', function(source)
     if not IsPlayerAceAllowed(source, config.eventPerms.useMenu) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     local players = {}
     for k, v in pairs(exports.qbx_core:GetQBPlayers()) do
@@ -372,7 +377,7 @@ end)
 
 lib.callback.register('qbx_admin:server:getPlayer', function(source, playerToGet)
     if not IsPlayerAceAllowed(source, config.eventPerms.useMenu) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     local target = exports.qbx_core:GetPlayer(tonumber(playerToGet))
     if not target then return end
@@ -402,7 +407,7 @@ end)
 
 lib.callback.register('qbx_admin:server:clothingMenu', function(source, target)
     if not IsPlayerAceAllowed(source, config.eventPerms.clothingMenu) then  exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return false end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return false end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return false end
 
     TriggerClientEvent('qb-clothing:client:openMenu', target)
 
@@ -411,14 +416,14 @@ end)
 
 lib.callback.register('qbx_admin:server:canUseMenu', function(source)
     if not IsPlayerAceAllowed(source, config.eventPerms.useMenu) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return false end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return false end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return false end
 
     return true
 end)
 
 lib.callback.register('qbx_admin:server:spawnVehicle', function(source, model)
     if not IsPlayerAceAllowed(source, config.commandPerms.spawnVehicle) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
 
     local ped = GetPlayerPed(source)
     local currentVehicle = GetVehiclePedIsIn(ped, false)
@@ -437,6 +442,6 @@ end)
 
 lib.callback.register('qbx_admin:server:getReports', function(source)
     if not IsPlayerAceAllowed(source, config.commandPerms.reportReply) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
-    if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
+    if NeedsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
     return REPORTS
 end)
