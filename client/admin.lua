@@ -326,6 +326,7 @@ RegisterNetEvent('qbx_admin:client:Show', function()
     for _, player in pairs(players) do
         local playerId = GetPlayerFromServerId(player.id)
         local ped = GetPlayerPed(playerId)
+        local vehicle = GetVehiclePedIsIn(ped, false)
         local blip = GetBlipFromEntity(ped)
         local name = 'ID: '..player.id..' | '..player.name
 
@@ -373,9 +374,9 @@ RegisterNetEvent('qbx_admin:client:Show', function()
                         ShowHeadingIndicatorOnBlip(blip, false)
                     end
                 --Player in Vehicle
-                elseif cache.vehicle ~= 0 then
-                    local classVeh = GetVehicleClass(cache.vehicle)
-                    local modelVeh = GetEntityModel(cache.vehicle)
+                elseif vehicle ~= 0 then
+                    local classVeh = GetVehicleClass(vehicle)
+                    local modelVeh = GetEntityModel(vehicle)
                     --MotorCycles (8) or Cycles (13)
                     if classVeh == 8  or classVeh == 13 then
                         if blipSprite ~= 226 then
@@ -420,7 +421,7 @@ RegisterNetEvent('qbx_admin:client:Show', function()
                         end
                     --Planes (16)
                     elseif classVeh == 16 then
-                        if modelVeh == 'besra' or modelVeh == 'hydra' or modelVeh == 'lazer' then
+                        if modelVeh == `besra` or modelVeh == `hydra` or modelVeh == `lazer` then
                             if blipSprite ~= 424 then
                                 SetBlipSprite(blip, 424)    --Jet icon
                                 ShowHeadingIndicatorOnBlip(blip, false)
@@ -443,7 +444,7 @@ RegisterNetEvent('qbx_admin:client:Show', function()
                         end
                     --Military (19)
                     elseif classVeh == 19 then
-                        if modelVeh == 'rhino' then
+                        if modelVeh == `rhino` then
                             if blipSprite ~= 421 then
                                 SetBlipSprite(blip, 421)    --Tank icon
                                 ShowHeadingIndicatorOnBlip(blip, false)
@@ -460,7 +461,7 @@ RegisterNetEvent('qbx_admin:client:Show', function()
                         end
                     --Every car (0, 1, 2, 3, 4, 5, 6, 7)
                     else
-                        if modelVeh == 'insurgent' or modelVeh == 'insurgent2' or modelVeh == 'limo2' then
+                        if modelVeh == `insurgent` or modelVeh == `insurgent2` or modelVeh == `limo2` then
                             if blipSprite ~= 426 then
                                 SetBlipSprite(blip, 426)    --Armed car icon
                                 ShowHeadingIndicatorOnBlip(blip, false)
@@ -471,9 +472,9 @@ RegisterNetEvent('qbx_admin:client:Show', function()
                         end
                     end
                     -- Show number in case of passangers
-                    local passengers = GetVehicleNumberOfPassengers(cache.vehicle)
+                    local passengers = GetVehicleNumberOfPassengers(vehicle)
                     if passengers then
-                        if not IsVehicleSeatFree(cache.vehicle, -1) then
+                        if not IsVehicleSeatFree(vehicle, -1) then
                             passengers = passengers + 1
                         end
                         ShowNumberOnBlip(blip, passengers)
@@ -489,7 +490,7 @@ RegisterNetEvent('qbx_admin:client:Show', function()
                     end
                 end
 
-                SetBlipRotation(blip, math.ceil(GetEntityHeading(cache.vehicle)))
+                SetBlipRotation(blip, math.ceil(GetEntityHeading(ped)))
                 SetBlipNameToPlayerName(blip, playerId)
                 SetBlipScale(blip, 0.85)
 
