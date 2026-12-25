@@ -313,7 +313,7 @@ lib.registerMenu({
             lib.showMenu('qbx_adminmenu_player_extra_menu', MenuIndexes.qbx_adminmenu_player_extra_menu)
             return
         end
-        ExecuteCommand('giveitem ' .. selectedPlayer.id .. ' ' .. dialog[1] .. ' ' .. dialog[2])
+        RunCommand('giveitem ' .. selectedPlayer.id .. ' ' .. dialog[1] .. ' ' .. dialog[2])
     elseif selected == 4 then
         exports['pma-voice']:toggleMutePlayer(selectedPlayer.id)
     end

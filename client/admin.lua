@@ -200,8 +200,8 @@ local options = {
         godmode = not godmode
         if godmode then SetPlayerInvincible(cache.playerId, true) else SetPlayerInvincible(cache.playerId, false) end
     end,
-    function() ExecuteCommand('names') end,
-    function() ExecuteCommand('blips') end,
+    function() RunCommand('names') end,
+    function() RunCommand('blips') end,
     function()
         vehicleGodmode = not vehicleGodmode
         if vehicleGodmode then
@@ -224,7 +224,7 @@ local options = {
 
             if not input or not input[1] or input[1] == '' then return end
 
-            ExecuteCommand('setmodel ' .. input[1])
+            RunCommand('setmodel ' .. input[1])
         else
             ExecuteCommand('reloadskin')
         end

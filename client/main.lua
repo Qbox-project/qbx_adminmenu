@@ -42,6 +42,15 @@ function CloseMenu(isFullMenuClose, keyPressed, previousMenu)
     lib.showMenu(previousMenu, MenuIndexes[previousMenu])
 end
 
+-- the game itself only writes to the F8 console when the server refuses a command
+function RunCommand(command)
+    ExecuteCommand(command)
+
+    if not lib.callback.await('ox_lib:checkPlayerAce', false, 'command.' .. command:match('^%S+')) then
+        exports.qbx_core:Notify(locale('error.no_perms'), 'error')
+    end
+end
+
 RegisterNetEvent('qbx_admin:client:openMenu', function()
     lib.showMenu('qbx_adminmenu_main_menu', MenuIndexes.qbx_adminmenu_main_menu)
 end)
