@@ -1,8 +1,8 @@
 local function reportAction(selected, report)
     if selected == 1 then
         lib.alertDialog({
-            header = ('Report ID: %s | Sender: %s'):format(report.id, report.senderName),
-            content = ('message: %s'):format(report.message),
+            header = ('Report ID: %s | Sender: %s'):format(report.id, EscapeMarkdown(report.senderName)),
+            content = ('message: %s'):format(EscapeMarkdown(report.message)),
             centered = true,
             cancel = false,
             size = 'lg',
