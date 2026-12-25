@@ -258,7 +258,7 @@ lib.registerMenu({
             { type = 'number', label = locale('player_options.administration.input2ban')},
             { type = 'number', label = locale('player_options.administration.input3ban')}
         })
-        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_general_menu) return end if not input[2] and not input[3] and not input[4] then return end
+        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu) return end if not input[2] and not input[3] and not input[4] then return end
         TriggerServerEvent('qbx_admin:server:playerAdministration', selected, selectedPlayer, input)
         lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu)
     else
