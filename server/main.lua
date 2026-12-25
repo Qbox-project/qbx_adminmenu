@@ -142,6 +142,8 @@ RegisterNetEvent('qbx_admin:server:playerOptionsGeneral', function(selected, sel
     option({id = targetId}, source, input)
 end)
 
+local MAX_BAN_EXPIRATION = 2147483647 -- the expire column is a 32-bit integer
+
 local administrationOptions = {
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.kick) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
@@ -163,12 +165,12 @@ local administrationOptions = {
         local reason = input[1]:sub(1, 500)
         local banDuration = hours * 3600 + days * 86400 + months * 2629743
         if banDuration > 3155760000 then return end
-        banDuration = math.floor(banDuration)
-        DropPlayer(selectedPlayer.id, locale('player_options.administration.banreason', reason, os.date('%c', os.time() + banDuration)))
-        MySQL.Async.insert('INSERT INTO bans (name, license, discord, ip, reason, expire, bannedby) VALUES (?, ?, ?, ?, ?, ?, ?)', {
+        local expiration = math.min(os.time() + math.floor(banDuration), MAX_BAN_EXPIRATION)
+        MySQL.Async.insert('INSERT INTO bans (name, license, discord, ip, reason, expire, bannedby) VALUES (LEFT(?, 50), ?, ?, ?, ?, ?, ?)', {
             GetPlayerName(selectedPlayer.id), GetPlayerIdentifierByType(selectedPlayer.id, 'license'), GetPlayerIdentifierByType(selectedPlayer.id, 'discord'),
-            GetPlayerIdentifierByType(selectedPlayer.id, 'ip'), reason, os.time() + banDuration, GetPlayerName(source)
+            GetPlayerIdentifierByType(selectedPlayer.id, 'ip'), reason, expiration, GetPlayerName(source)
         })
+        DropPlayer(selectedPlayer.id, locale('player_options.administration.banreason', reason, os.date('%c', expiration)))
     end,
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.changePerms) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
