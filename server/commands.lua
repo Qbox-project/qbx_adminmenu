@@ -59,7 +59,7 @@ lib.addCommand('admincar', {
 
     local playerData = exports.qbx_core:GetPlayer(source).PlayerData
     local vehName, props = lib.callback.await('qbx_admin:client:GetVehicleInfo', source)
-    local existingVehicleId = Entity(vehicle).state.vehicleid
+    local existingVehicleId = math.tointeger(Entity(vehicle).state.vehicleid)
     if existingVehicleId then
         local response = lib.callback.await('qbx_admin:client:SaveCarDialog', source)
 
