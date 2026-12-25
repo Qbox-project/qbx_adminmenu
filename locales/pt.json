@@ -161,6 +161,8 @@
       "blips_deactivated": "Blips desativados",
       "names_deactivated": "Nomes desativados",
       "no_report_reply": "Falha ao enviar resposta devido a nenhuma mensagem",
-      "stash_not_found": "Não existe nenhum esconderijo com esse nome"
+      "stash_not_found": "Não existe nenhum esconderijo com esse nome",
+      "player_not_online": "Este jogador não está online",
+      "inventory_unavailable": "Este inventário não pode ser aberto agora, talvez esteja em uso"
   }
 }

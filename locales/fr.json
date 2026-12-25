@@ -149,6 +149,8 @@
     "no_perms": "Vous n'avez pas la permission de faire cela",
     "blips_deactivated": "Blips désactivatés",
     "names_deactivated": "Noms désactivatés",
-    "stash_not_found": "Il n'existe aucun stockage portant ce nom"
+    "stash_not_found": "Il n'existe aucun stockage portant ce nom",
+    "player_not_online": "Ce joueur n'est pas en ligne",
+    "inventory_unavailable": "Cet inventaire ne peut pas être ouvert pour le moment, il est peut-être utilisé"
   }
 }

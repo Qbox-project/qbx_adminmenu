@@ -166,6 +166,8 @@
     "no_report_reply": "Reply failed to send due to no message",
     "no_reports": "no pending reports to load",
     "not_optin": "You are not opted in for admin duty. (/optin to toggle)",
-    "stash_not_found": "There is no stash with this name"
+    "stash_not_found": "There is no stash with this name",
+    "player_not_online": "This player is not online",
+    "inventory_unavailable": "This inventory can't be opened right now, it may be in use"
   }
 }

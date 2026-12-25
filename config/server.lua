@@ -22,6 +22,7 @@ return {
         useMenu = 'mod',
         clothingMenu = 'admin',
         openStash = 'admin',
+        openInventory = 'admin',
     },
 
     weaponList = {
