@@ -172,6 +172,7 @@
       "stash_not_found": "Der findes ingen stash med dette navn",
       "player_not_online": "Denne spiller er ikke online",
       "inventory_unavailable": "Dette inventar kan ikke åbnes lige nu, det er måske i brug",
+      "revive_unavailable": "Spillere kan kun genoplives, når qbx_medical kører",
       "not_optin": "Du er ikke tilmeldt admin-tjeneste. (/optin for at skifte)"
       }
 }

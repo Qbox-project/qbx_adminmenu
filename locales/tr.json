@@ -168,6 +168,7 @@
     "stash_not_found": "Bu isimde bir depo yok",
     "player_not_online": "Bu oyuncu çevrimiçi değil",
     "inventory_unavailable": "Bu envanter şu anda açılamıyor, kullanımda olabilir",
+    "revive_unavailable": "Oyuncular yalnızca qbx_medical çalışırken canlandırılabilir",
     "not_optin": "Yönetici görevine katılmadın. (değiştirmek için /optin)"
   }
 }

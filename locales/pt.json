@@ -171,6 +171,7 @@
       "stash_not_found": "Não existe nenhum esconderijo com esse nome",
       "player_not_online": "Este jogador não está online",
       "inventory_unavailable": "Este inventário não pode ser aberto agora, talvez esteja em uso",
+      "revive_unavailable": "Os jogadores só podem ser revividos se o qbx_medical estiver em execução",
       "no_reports": "Não há relatórios pendentes para carregar",
       "not_optin": "Você não está ativo no serviço de admin. (/optin para alternar)"
   }

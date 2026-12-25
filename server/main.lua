@@ -98,7 +98,13 @@ end)
 
 local generalOptions = {
     function(selectedPlayer) TriggerClientEvent('qbx_admin:client:killPlayer', selectedPlayer.id) end,
-    function(selectedPlayer) exports.qbx_medical:Revive(selectedPlayer.id) end,
+    function(selectedPlayer, source)
+        -- some medical scripts only answer the exports of qbx_medical, GetResourceState does not find them
+        local canRevive = pcall(function() return exports.qbx_medical.Revive end)
+        if not canRevive then exports.qbx_core:Notify(source, locale('error.revive_unavailable'), 'error') return end
+
+        exports.qbx_medical:Revive(selectedPlayer.id)
+    end,
     function(selectedPlayer)
         if isFrozen[selectedPlayer.id] then
             FreezeEntityPosition(GetPlayerPed(selectedPlayer.id), false)

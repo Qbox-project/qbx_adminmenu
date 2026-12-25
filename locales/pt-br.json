@@ -164,6 +164,7 @@
     "stash_not_found": "Não existe nenhum esconderijo com esse nome",
     "player_not_online": "Este jogador não está online",
     "inventory_unavailable": "Este inventário não pode ser aberto agora, talvez esteja em uso",
+    "revive_unavailable": "Os jogadores só podem ser revividos se o qbx_medical estiver em execução",
     "no_report_reply": "Falha ao enviar a resposta porque não há mensagem",
     "no_reason": "Você precisa informar um motivo",
     "invalid_duration": "Esta duração não é válida",

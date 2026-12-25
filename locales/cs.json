@@ -164,6 +164,7 @@
     "stash_not_found": "Schovávka s tímto názvem neexistuje",
     "player_not_online": "Tento hráč není online",
     "inventory_unavailable": "Tento inventář teď nelze otevřít, možná se právě používá",
+    "revive_unavailable": "Hráče lze oživit, jen když běží qbx_medical",
     "no_report_reply": "Odpověď nelze odeslat, protože neobsahuje žádnou zprávu",
     "no_reason": "Musíte zadat důvod",
     "invalid_duration": "Tato délka není platná",
