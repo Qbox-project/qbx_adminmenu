@@ -149,6 +149,8 @@
     "no_perms": "Du har inte tillstånd att göra detta",
     "blips_deactivated": "Blips inaktiverad",
     "names_deactivated": "Names inaktiverad",
-    "stash_not_found": "Det finns ingen stash med det namnet"
+    "stash_not_found": "Det finns ingen stash med det namnet",
+    "player_not_online": "Den här spelaren är inte online",
+    "inventory_unavailable": "Det här inventariet kan inte öppnas just nu, det kanske används"
   }
 }

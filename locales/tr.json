@@ -161,6 +161,8 @@
     "names_deactivated": "İsimler devre dışı bırakıldı",
     "no_report_reply": "Mesaj olmadığı için yanıt gönderilemedi",
     "no_reports": "Yüklenecek bekleyen rapor yok",
-    "stash_not_found": "Bu isimde bir depo yok"
+    "stash_not_found": "Bu isimde bir depo yok",
+    "player_not_online": "Bu oyuncu çevrimiçi değil",
+    "inventory_unavailable": "Bu envanter şu anda açılamıyor, kullanımda olabilir"
   }
 }

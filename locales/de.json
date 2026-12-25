@@ -165,6 +165,8 @@
     "names_deactivated": "Spielernamen deaktiviert",
     "no_report_reply": "Antwort konnte nicht gesendet werden, da keine Nachricht vorhanden ist",
     "no_reports": "Keine ausstehenden Reports zum Laden",
-    "stash_not_found": "Es gibt keinen Stash mit diesem Namen"
+    "stash_not_found": "Es gibt keinen Stash mit diesem Namen",
+    "player_not_online": "Dieser Spieler ist nicht online",
+    "inventory_unavailable": "Dieses Inventar lässt sich gerade nicht öffnen, vielleicht wird es benutzt"
   }
 }

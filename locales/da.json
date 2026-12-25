@@ -165,6 +165,8 @@
       "names_deactivated": "Navne deaktiveret",
       "no_report_reply": "Svar kunne ikke sendes på grund af manglende besked",
       "no_reports": "ingen afv. rapporter indlæst",
-      "stash_not_found": "Der findes ingen stash med dette navn"
+      "stash_not_found": "Der findes ingen stash med dette navn",
+      "player_not_online": "Denne spiller er ikke online",
+      "inventory_unavailable": "Dette inventar kan ikke åbnes lige nu, det er måske i brug"
       }
 }

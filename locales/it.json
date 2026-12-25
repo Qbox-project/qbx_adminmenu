@@ -147,6 +147,8 @@
 		"no_perms": "Non hai il permesso per farlo",
 		"blips_deactivated": "Blip disattivati",
 		"names_deactivated": "Nomi disattivati",
-		"stash_not_found": "Non esiste nessuna scorta con questo nome"
+		"stash_not_found": "Non esiste nessuna scorta con questo nome",
+		"player_not_online": "Questo giocatore non è online",
+		"inventory_unavailable": "Questo inventario non può essere aperto in questo momento, potrebbe essere in uso"
 	}
 }

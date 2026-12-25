@@ -295,6 +295,21 @@ RegisterNetEvent('qbx_admin:server:openStash', function(name)
     end
 end)
 
+RegisterNetEvent('qbx_admin:server:openInventory', function(playerId)
+    local src = source
+    if not IsPlayerAceAllowed(src, config.eventPerms.openInventory or 'admin') then exports.qbx_core:Notify(src, locale('error.no_perms'), 'error') return end
+    if not exports.qbx_core:IsOptin(src) then exports.qbx_core:Notify(src, locale('error.not_optin'), 'error') return end
+    if type(playerId) ~= 'number' then return end
+    if not exports.qbx_core:GetPlayer(playerId) then exports.qbx_core:Notify(src, locale('error.player_not_online'), 'error') return end
+
+    -- forceOpenInventory shows nothing for the own inventory
+    if playerId == src then TriggerClientEvent('ox_inventory:openInventory', src) return end
+
+    if not exports.ox_inventory:forceOpenInventory(src, 'player', playerId) then
+        exports.qbx_core:Notify(src, locale('error.inventory_unavailable'), 'error')
+    end
+end)
+
 lib.callback.register('qbx_admin:callback:getradiolist', function(source, frequency)
     if not IsPlayerAceAllowed(source, config.eventPerms.getRadioList) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
     if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
