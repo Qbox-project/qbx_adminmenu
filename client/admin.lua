@@ -325,6 +325,9 @@ RegisterNetEvent('qbx_admin:client:Show', function()
 
     for _, player in pairs(players) do
         local playerId = GetPlayerFromServerId(player.id)
+        -- out of range, GetPlayerPed(-1) would be the ped of the admin
+        if playerId == -1 then goto continue end
+
         local ped = GetPlayerPed(playerId)
         local vehicle = GetVehiclePedIsIn(ped, false)
         local blip = GetBlipFromEntity(ped)
@@ -508,6 +511,8 @@ RegisterNetEvent('qbx_admin:client:Show', function()
             RemoveBlip(blip)
             netCheck1 = false
         end
+
+        ::continue::
     end
 end)
 
