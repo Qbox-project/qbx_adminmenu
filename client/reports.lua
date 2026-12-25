@@ -16,9 +16,9 @@ local function reportAction(selected, report)
         local input = lib.inputDialog(('Report ID: %s | Sender: %s'):format(report.id, report.senderName), {
             {type = 'input', label = 'Reply'}
         })
-        if input[1] == '' then
+        if input and input[1] == '' then
             exports.qbx_core:Notify(locale('error.no_report_reply'), 'error')
-        else
+        elseif input then
             TriggerServerEvent('qbx_admin:server:sendReply', report, input[1])
         end
 
