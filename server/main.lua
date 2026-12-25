@@ -59,7 +59,7 @@ RegisterNetEvent('qbx_admin:server:sendReply', function(report, message)
     if type(report) ~= 'table' or type(report.id) ~= 'number' or type(message) ~= 'string' then return end
 
     message = message:sub(1, 500)
-    if message == '' then return end
+    if not message:find('%S') then exports.qbx_core:Notify(source, locale('error.no_report_reply'), 'error') return end
 
     for k, v in pairs(REPORTS) do
         if v.id == report.id then
@@ -148,14 +148,14 @@ local administrationOptions = {
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.kick) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
         if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
-        if type(input) ~= 'string' or input == '' then return end
+        if type(input) ~= 'string' or not input:find('%S') then exports.qbx_core:Notify(source, locale('error.no_reason'), 'error') return end
 
         DropPlayer(selectedPlayer.id, input:sub(1, 500))
     end,
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.ban) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
         if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
-        if type(input) ~= 'table' or type(input[1]) ~= 'string' or input[1] == '' then return end
+        if type(input) ~= 'table' or type(input[1]) ~= 'string' or not input[1]:find('%S') then exports.qbx_core:Notify(source, locale('error.no_reason'), 'error') return end
 
         local hours = tonumber(input[2]) or 0
         local days = tonumber(input[3]) or 0

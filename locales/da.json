@@ -164,6 +164,7 @@
       "blips_deactivated": "Blips deaktiveret",
       "names_deactivated": "Navne deaktiveret",
       "no_report_reply": "Svar kunne ikke sendes på grund af manglende besked",
+      "no_reason": "Du skal angive en årsag",
       "no_reports": "ingen afv. rapporter indlæst",
       "stash_not_found": "Der findes ingen stash med dette navn",
       "player_not_online": "Denne spiller er ikke online",

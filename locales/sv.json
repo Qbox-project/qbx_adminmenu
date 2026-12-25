@@ -163,6 +163,7 @@
     "player_not_online": "Den här spelaren är inte online",
     "inventory_unavailable": "Det här inventariet kan inte öppnas just nu, det kanske används",
     "no_report_reply": "Svaret kunde inte skickas eftersom det saknar meddelande",
+    "no_reason": "Du måste ange en anledning",
     "no_reports": "Det finns inga väntande rapporter att ladda",
     "not_optin": "Du är inte anmäld till admintjänst. (/optin för att växla)"
   },

@@ -163,6 +163,7 @@
     "player_not_online": "Tento hráč není online",
     "inventory_unavailable": "Tento inventář teď nelze otevřít, možná se právě používá",
     "no_report_reply": "Odpověď nelze odeslat, protože neobsahuje žádnou zprávu",
+    "no_reason": "Musíte zadat důvod",
     "no_reports": "Žádná čekající hlášení k načtení",
     "not_optin": "Nejste přihlášeni do administrátorské služby. (přepnete pomocí /optin)"
   },
