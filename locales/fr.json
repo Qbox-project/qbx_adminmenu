@@ -164,6 +164,7 @@
     "stash_not_found": "Il n'existe aucun stockage portant ce nom",
     "player_not_online": "Ce joueur n'est pas en ligne",
     "inventory_unavailable": "Cet inventaire ne peut pas être ouvert pour le moment, il est peut-être utilisé",
+    "revive_unavailable": "Les joueurs ne peuvent être réanimés que si qbx_medical est démarré",
     "no_report_reply": "La réponse n'a pas pu être envoyée car il n'y a pas de message",
     "no_reason": "Vous devez indiquer une raison",
     "invalid_duration": "Cette durée n'est pas valide",

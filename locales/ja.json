@@ -172,6 +172,7 @@
     "not_optin": "管理者業務にオプトインされていません。(/optin で切り替え)",
     "stash_not_found": "この名前のスタッシュは存在しません",
     "player_not_online": "このプレイヤーはオンラインではありません",
-    "inventory_unavailable": "このインベントリは現在開けません。使用中の可能性があります"
+    "inventory_unavailable": "このインベントリは現在開けません。使用中の可能性があります",
+    "revive_unavailable": "プレイヤーを蘇生できるのは、qbx_medical が起動している場合だけです"
   }
 }

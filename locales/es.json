@@ -164,6 +164,7 @@
     "stash_not_found": "No existe ningún escondite con ese nombre",
     "player_not_online": "Este jugador no está en línea",
     "inventory_unavailable": "Este inventario no se puede abrir ahora mismo, puede que esté en uso",
+    "revive_unavailable": "Solo se puede revivir a los jugadores si qbx_medical está en ejecución",
     "no_report_reply": "No se pudo enviar la respuesta porque no hay mensaje",
     "no_reason": "Debes indicar una razón",
     "invalid_duration": "Esta duración no es válida",

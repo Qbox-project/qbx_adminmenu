@@ -172,6 +172,7 @@
     "not_optin": "You are not opted in for admin duty. (/optin to toggle)",
     "stash_not_found": "There is no stash with this name",
     "player_not_online": "This player is not online",
-    "inventory_unavailable": "This inventory can't be opened right now, it may be in use"
+    "inventory_unavailable": "This inventory can't be opened right now, it may be in use",
+    "revive_unavailable": "Players can only be revived while qbx_medical is running"
   }
 }

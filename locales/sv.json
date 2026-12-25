@@ -164,6 +164,7 @@
     "stash_not_found": "Det finns ingen stash med det namnet",
     "player_not_online": "Den här spelaren är inte online",
     "inventory_unavailable": "Det här inventariet kan inte öppnas just nu, det kanske används",
+    "revive_unavailable": "Spelare kan bara återupplivas när qbx_medical körs",
     "no_report_reply": "Svaret kunde inte skickas eftersom det saknar meddelande",
     "no_reason": "Du måste ange en anledning",
     "invalid_duration": "Den här längden är inte giltig",

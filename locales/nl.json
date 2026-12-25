@@ -168,6 +168,7 @@
         "not_optin": "U bent niet aangemeld voor administratieve taken. (/optin om te schakelen)",
         "stash_not_found": "Er bestaat geen voorraad met deze naam",
         "player_not_online": "Deze speler is niet online",
-        "inventory_unavailable": "Deze inventaris kan nu niet worden geopend, mogelijk is deze in gebruik"
+        "inventory_unavailable": "Deze inventaris kan nu niet worden geopend, mogelijk is deze in gebruik",
+        "revive_unavailable": "Spelers kunnen alleen weer tot leven worden gebracht als qbx_medical draait"
     }
 }

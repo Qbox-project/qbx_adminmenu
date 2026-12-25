@@ -160,6 +160,7 @@
 		"stash_not_found": "Non esiste nessuna scorta con questo nome",
 		"player_not_online": "Questo giocatore non è online",
 		"inventory_unavailable": "Questo inventario non può essere aperto in questo momento, potrebbe essere in uso",
+		"revive_unavailable": "I giocatori possono essere rianimati solo se qbx_medical è in esecuzione",
 		"no_report_reply": "Impossibile inviare la risposta perché non c'è alcun messaggio",
 		"no_reason": "Devi inserire un motivo",
 		"invalid_duration": "Questa durata non è valida",
