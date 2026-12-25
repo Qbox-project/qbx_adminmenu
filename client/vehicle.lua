@@ -103,11 +103,11 @@ lib.registerMenu({
     if selected == 1 then
         GenerateVehiclesSpawnMenu()
     elseif selected == 2 then
-        ExecuteCommand('fix')
+        RunCommand('fix')
     elseif selected == 3 then
-        ExecuteCommand('admincar')
+        RunCommand('admincar')
     elseif selected == 4 then
-        ExecuteCommand('dv')
+        RunCommand('dv')
     elseif selected == 5 then
         if not cache.vehicle then
             exports.qbx_core:Notify('You have to be in a vehicle, to use this', 'error')
