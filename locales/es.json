@@ -150,6 +150,7 @@
   "error": {
     "no_perms": "No tienes permiso para hacer esto",
     "blips_deactivated": "Blips deactivados",
-    "names_deactivated": "Names deactivados"
+    "names_deactivated": "Names deactivados",
+    "stash_not_found": "No existe ningún escondite con ese nombre"
   }
 }

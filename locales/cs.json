@@ -150,6 +150,7 @@
   "error": {
     "no_perms": "Nemáte oprávnění k provedení této akce",
     "blips_deactivated": "Blipy deaktivovány",
-    "names_deactivated": "Jména deaktivována"
+    "names_deactivated": "Jména deaktivována",
+    "stash_not_found": "Schovávka s tímto názvem neexistuje"
   }
 }

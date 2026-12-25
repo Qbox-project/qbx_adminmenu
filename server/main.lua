@@ -281,6 +281,20 @@ RegisterNetEvent('qbx_admin:server:giveAllWeapons', function(weaponType, playerI
     end
 end)
 
+RegisterNetEvent('qbx_admin:server:openStash', function(name)
+    local src = source
+    if not IsPlayerAceAllowed(src, config.eventPerms.openStash or 'admin') then exports.qbx_core:Notify(src, locale('error.no_perms'), 'error') return end
+    if not exports.qbx_core:IsOptin(src) then exports.qbx_core:Notify(src, locale('error.not_optin'), 'error') return end
+
+    local player = exports.qbx_core:GetPlayer(src)
+    if not player or type(name) ~= 'string' then return end
+
+    -- ox_inventory opens only registered stashes when a type and an owner are given
+    if not exports.ox_inventory:forceOpenInventory(src, 'stash', { id = name, type = 'stash', owner = player.PlayerData.citizenid }) then
+        exports.qbx_core:Notify(src, locale('error.stash_not_found'), 'error')
+    end
+end)
+
 lib.callback.register('qbx_admin:callback:getradiolist', function(source, frequency)
     if not IsPlayerAceAllowed(source, config.eventPerms.getRadioList) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
     if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end

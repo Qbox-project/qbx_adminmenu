@@ -16,8 +16,7 @@ local options = {
     function()
         local input = lib.inputDialog(locale('server_options.label4'), {locale('server_options.input4label')})
         if not input then return end if not input[1] then return end
-        TriggerServerEvent('inventory:server:OpenInventory', 'stash', input[1])
-        TriggerEvent('inventory:client:SetCurrentStash', input[1])
+        TriggerServerEvent('qbx_admin:server:openStash', input[1])
     end,
 }
 
