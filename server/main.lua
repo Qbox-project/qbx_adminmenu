@@ -191,10 +191,38 @@ RegisterNetEvent('qbx_admin:server:playerAdministration', function(selected, sel
     option(source, {id = targetId}, input)
 end)
 
+---@param value any
+---@return boolean
+local function isFiniteNumber(value)
+    return type(value) == 'number' and value == value and value ~= math.huge and value ~= -math.huge
+end
+
+---@param value any
+---@return boolean
+local function isFilledText(value)
+    return type(value) == 'string' and value ~= ''
+end
+
+---@type table<string, fun(value: any): boolean>
+local playerDataChecks = {
+    food = isFiniteNumber,
+    thirst = isFiniteNumber,
+    stress = isFiniteNumber,
+    armor = isFiniteNumber,
+    phone = isFilledText,
+    crafting = isFiniteNumber,
+    dealer = isFiniteNumber,
+    cash = isFiniteNumber,
+    bank = isFiniteNumber,
+    job = isFilledText,
+    gang = isFilledText,
+    radio = isFiniteNumber,
+}
+
 local playerDataOptions = {
     name = function(target, input)
-        if input[1] then target.PlayerData.charinfo.firstname = input[1] end
-        if input[2] then target.PlayerData.charinfo.lastname = input[2] end
+        if isFilledText(input[1]) then target.PlayerData.charinfo.firstname = input[1] end
+        if isFilledText(input[2]) then target.PlayerData.charinfo.lastname = input[2] end
         target.Functions.SetPlayerData('charinfo', target.PlayerData.charinfo)
     end,
     food = function(target, input) target.Functions.SetMetaData('hunger', input[1]) end,
@@ -230,6 +258,9 @@ RegisterNetEvent('qbx_admin:server:changePlayerData', function(selected, selecte
     local option = type(selected) == 'string' and playerDataOptions[selected]
     local targetId = type(selectedPlayer) == 'table' and tonumber(selectedPlayer.id)
     if not option or not targetId or type(input) ~= 'table' then return end
+
+    local isValid = playerDataChecks[selected]
+    if isValid and not isValid(input[1]) then return end
 
     local target = exports.qbx_core:GetPlayer(targetId)
     if not target then return end
