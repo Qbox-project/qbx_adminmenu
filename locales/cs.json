@@ -129,6 +129,8 @@
       "input1ban": "Hodiny",
       "input2ban": "Dny",
       "input3ban": "Měsíce",
+      "descduration": "Pro trvalý ban nechte hodiny, dny i měsíce prázdné nebo na 0",
+      "confirmpermanent": "Opravdu chcete tohoto hráče trvale zabanovat?",
       "banreason": "Důvod: %s, do %s",
       "labelperm": "Oprávnění",
       "descperm": "Změnit úroveň oprávnění někoho",
@@ -164,6 +166,7 @@
     "inventory_unavailable": "Tento inventář teď nelze otevřít, možná se právě používá",
     "no_report_reply": "Odpověď nelze odeslat, protože neobsahuje žádnou zprávu",
     "no_reason": "Musíte zadat důvod",
+    "invalid_duration": "Tato délka není platná",
     "no_reports": "Žádná čekající hlášení k načtení",
     "not_optin": "Nejste přihlášeni do administrátorské služby. (přepnete pomocí /optin)"
   },

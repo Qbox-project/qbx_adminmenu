@@ -129,6 +129,8 @@
       "input1ban": "Timme",
       "input2ban": "Dagar",
       "input3ban": "Månad",
+      "descduration": "Lämna timmar, dagar och månader tomma eller på 0 för en permanent ban",
+      "confirmpermanent": "Vill du verkligen banna den här spelaren permanent?",
       "banreason": "Anledning: %s, fram tills %s",
       "labelperm": "Behörigheter",
       "descperm": "Ändra någons Behörigheter",
@@ -164,6 +166,7 @@
     "inventory_unavailable": "Det här inventariet kan inte öppnas just nu, det kanske används",
     "no_report_reply": "Svaret kunde inte skickas eftersom det saknar meddelande",
     "no_reason": "Du måste ange en anledning",
+    "invalid_duration": "Den här längden är inte giltig",
     "no_reports": "Det finns inga väntande rapporter att ladda",
     "not_optin": "Du är inte anmäld till admintjänst. (/optin för att växla)"
   },

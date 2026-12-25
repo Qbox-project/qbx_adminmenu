@@ -144,6 +144,15 @@ end)
 
 local MAX_BAN_EXPIRATION = 2147483647 -- the expire column is a 32-bit integer
 
+---@param value any
+---@return number? duration 0 if left blank, nil if it is not a valid duration
+local function getBanDuration(value)
+    if value == nil or value == '' then return 0 end
+
+    value = tonumber(value)
+    return value and value >= 0 and value or nil
+end
+
 local administrationOptions = {
     function(source, selectedPlayer, input)
         if not IsPlayerAceAllowed(source, config.eventPerms.kick) then exports.qbx_core:Notify(source, locale('error.no_perms'), 'error') return end
@@ -157,15 +166,14 @@ local administrationOptions = {
         if not exports.qbx_core:IsOptin(source) then exports.qbx_core:Notify(source, locale('error.not_optin'), 'error') return end
         if type(input) ~= 'table' or type(input[1]) ~= 'string' or not input[1]:find('%S') then exports.qbx_core:Notify(source, locale('error.no_reason'), 'error') return end
 
-        local hours = tonumber(input[2]) or 0
-        local days = tonumber(input[3]) or 0
-        local months = tonumber(input[4]) or 0
-        if hours ~= hours or days ~= days or months ~= months or hours < 0 or days < 0 or months < 0 then return end
+        local hours = getBanDuration(input[2])
+        local days = getBanDuration(input[3])
+        local months = getBanDuration(input[4])
+        local banDuration = hours and days and months and hours * 3600 + days * 86400 + months * 2629743
+        if not banDuration or banDuration > 3155760000 then exports.qbx_core:Notify(source, locale('error.invalid_duration'), 'error') return end
 
         local reason = input[1]:sub(1, 500)
-        local banDuration = hours * 3600 + days * 86400 + months * 2629743
-        if banDuration > 3155760000 then return end
-        local expiration = math.min(os.time() + math.floor(banDuration), MAX_BAN_EXPIRATION)
+        local expiration = banDuration == 0 and MAX_BAN_EXPIRATION or math.min(os.time() + math.floor(banDuration), MAX_BAN_EXPIRATION)
         MySQL.Async.insert('INSERT INTO bans (name, license, discord, ip, reason, expire, bannedby) VALUES (LEFT(?, 50), ?, ?, ?, ?, ?, ?)', {
             GetPlayerName(selectedPlayer.id), GetPlayerIdentifierByType(selectedPlayer.id, 'license'), GetPlayerIdentifierByType(selectedPlayer.id, 'discord'),
             GetPlayerIdentifierByType(selectedPlayer.id, 'ip'), reason, expiration, GetPlayerName(source)
