@@ -129,6 +129,8 @@
 		"input1ban": "Ore",
 		"input2ban": "Giorni",
 		"input3ban": "Mesi",
+		"descduration": "Lascia ore, giorni e mesi vuoti o a 0 per un ban permanente",
+		"confirmpermanent": "Vuoi davvero bannare questo giocatore in modo permanente?",
 		"banreason": "Motivo: %s, fino a %s",
 		"labelperm": "Permessi",
 		"descperm": "Cambia il livello di permessi",
@@ -160,6 +162,7 @@
 		"inventory_unavailable": "Questo inventario non può essere aperto in questo momento, potrebbe essere in uso",
 		"no_report_reply": "Impossibile inviare la risposta perché non c'è alcun messaggio",
 		"no_reason": "Devi inserire un motivo",
+		"invalid_duration": "Questa durata non è valida",
 		"no_reports": "Nessuna segnalazione in sospeso da caricare",
 		"not_optin": "Non sei attivo nel servizio admin. (/optin per cambiare)"
 	},

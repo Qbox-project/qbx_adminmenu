@@ -129,6 +129,8 @@
       "input1ban": "Horas",
       "input2ban": "Días",
       "input3ban": "Meses",
+      "descduration": "Deja horas, días y meses vacíos o en 0 para una suspensión permanente",
+      "confirmpermanent": "¿De verdad quieres suspender a este jugador de forma permanente?",
       "banreason": "Razón: %s, hasta %s",
       "labelperm": "Permiso",
       "descperm": "Cambia el nivel de permiso de alguien",
@@ -164,6 +166,7 @@
     "inventory_unavailable": "Este inventario no se puede abrir ahora mismo, puede que esté en uso",
     "no_report_reply": "No se pudo enviar la respuesta porque no hay mensaje",
     "no_reason": "Debes indicar una razón",
+    "invalid_duration": "Esta duración no es válida",
     "no_reports": "No hay reportes pendientes que cargar",
     "not_optin": "No estás activo en el servicio de administración. (/optin para cambiar)"
   },

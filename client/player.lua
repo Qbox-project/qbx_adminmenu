@@ -227,6 +227,19 @@ lib.registerMenu({
     end
 end)
 
+local function isBanConfirmed(input)
+    for i = 2, 4 do
+        if input[i] and input[i] ~= '' and tonumber(input[i]) ~= 0 then return true end
+    end
+
+    return lib.alertDialog({
+        header = EscapeMarkdown(selectedPlayer.name),
+        content = locale('player_options.administration.confirmpermanent'),
+        centered = true,
+        cancel = true
+    }) == 'confirm'
+end
+
 lib.registerMenu({
     id = 'qbx_adminmenu_player_administration_menu',
     title = locale('player_options.label2'),
@@ -254,11 +267,12 @@ lib.registerMenu({
     elseif selected == 2 then
         local input = lib.inputDialog(selectedPlayer.name, {
             { type = 'input', label = locale('player_options.administration.inputkick'), placeholder = 'VDM', required = true},
-            { type = 'number', label = locale('player_options.administration.input1ban')},
-            { type = 'number', label = locale('player_options.administration.input2ban')},
-            { type = 'number', label = locale('player_options.administration.input3ban')}
+            -- no number fields, they read '0,5' as 0, which would be a permanent ban
+            { type = 'input', label = locale('player_options.administration.input1ban'), description = locale('player_options.administration.descduration')},
+            { type = 'input', label = locale('player_options.administration.input2ban')},
+            { type = 'input', label = locale('player_options.administration.input3ban')}
         })
-        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu) return end if not input[2] and not input[3] and not input[4] then return end
+        if not input or not isBanConfirmed(input) then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu) return end
         TriggerServerEvent('qbx_admin:server:playerAdministration', selected, selectedPlayer, input)
         lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu)
     else
