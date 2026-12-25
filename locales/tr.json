@@ -160,6 +160,7 @@
     "blips_deactivated": "Blip'ler devre dışı bırakıldı",
     "names_deactivated": "İsimler devre dışı bırakıldı",
     "no_report_reply": "Mesaj olmadığı için yanıt gönderilemedi",
-    "no_reports": "Yüklenecek bekleyen rapor yok"
+    "no_reports": "Yüklenecek bekleyen rapor yok",
+    "stash_not_found": "Bu isimde bir depo yok"
   }
 }

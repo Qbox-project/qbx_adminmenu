@@ -21,6 +21,7 @@ return {
         getRadioList = 'mod',
         useMenu = 'mod',
         clothingMenu = 'admin',
+        openStash = 'admin',
     },
 
     weaponList = {

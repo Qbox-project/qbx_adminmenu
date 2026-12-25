@@ -160,6 +160,7 @@
       "no_perms": "Você não tem permissão para fazer isso",
       "blips_deactivated": "Blips desativados",
       "names_deactivated": "Nomes desativados",
-      "no_report_reply": "Falha ao enviar resposta devido a nenhuma mensagem"
+      "no_report_reply": "Falha ao enviar resposta devido a nenhuma mensagem",
+      "stash_not_found": "Não existe nenhum esconderijo com esse nome"
   }
 }

@@ -164,6 +164,7 @@
     "blips_deactivated": "Spieler-Blips deaktiviert",
     "names_deactivated": "Spielernamen deaktiviert",
     "no_report_reply": "Antwort konnte nicht gesendet werden, da keine Nachricht vorhanden ist",
-    "no_reports": "Keine ausstehenden Reports zum Laden"
+    "no_reports": "Keine ausstehenden Reports zum Laden",
+    "stash_not_found": "Es gibt keinen Stash mit diesem Namen"
   }
 }

@@ -148,6 +148,7 @@
   "error": {
     "no_perms": "Vous n'avez pas la permission de faire cela",
     "blips_deactivated": "Blips désactivatés",
-    "names_deactivated": "Noms désactivatés"
+    "names_deactivated": "Noms désactivatés",
+    "stash_not_found": "Il n'existe aucun stockage portant ce nom"
   }
 }

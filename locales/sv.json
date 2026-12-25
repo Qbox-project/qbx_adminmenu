@@ -148,6 +148,7 @@
   "error": {
     "no_perms": "Du har inte tillstånd att göra detta",
     "blips_deactivated": "Blips inaktiverad",
-    "names_deactivated": "Names inaktiverad"
+    "names_deactivated": "Names inaktiverad",
+    "stash_not_found": "Det finns ingen stash med det namnet"
   }
 }

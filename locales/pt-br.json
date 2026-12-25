@@ -150,6 +150,7 @@
   "error": {
     "no_perms": "Você não tem permissão para fazer isso",
     "blips_deactivated": "Blips desativados",
-    "names_deactivated": "Nomes desativados"
+    "names_deactivated": "Nomes desativados",
+    "stash_not_found": "Não existe nenhum esconderijo com esse nome"
   }
 }

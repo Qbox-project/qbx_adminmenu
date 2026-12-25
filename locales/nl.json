@@ -161,6 +161,7 @@
         "names_deactivated": "Namen gedeactiveerd",
         "no_report_reply": "Het antwoord kon niet worden verzonden omdat er geen bericht was",
         "no_reports": "geen openstaande rapporten om te laden",
-        "not_optin": "U bent niet aangemeld voor administratieve taken. (/optin om te schakelen)"
+        "not_optin": "U bent niet aangemeld voor administratieve taken. (/optin om te schakelen)",
+        "stash_not_found": "Er bestaat geen voorraad met deze naam"
     }
 }
