@@ -163,6 +163,7 @@
     "player_not_online": "Ce joueur n'est pas en ligne",
     "inventory_unavailable": "Cet inventaire ne peut pas être ouvert pour le moment, il est peut-être utilisé",
     "no_report_reply": "La réponse n'a pas pu être envoyée car il n'y a pas de message",
+    "no_reason": "Vous devez indiquer une raison",
     "no_reports": "Aucun signalement en attente à charger",
     "not_optin": "Vous n'êtes pas inscrit au service d'administration. (/optin pour basculer)"
   },

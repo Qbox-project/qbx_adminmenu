@@ -245,18 +245,20 @@ lib.registerMenu({
     }
 }, function(selected, scrollIndex, args)
     if selected == 1 then
-        local input = lib.inputDialog(selectedPlayer.name, {locale('player_options.administration.inputkick')})
-        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu) return end if not input[1] then return end
+        local input = lib.inputDialog(selectedPlayer.name, {
+            { type = 'input', label = locale('player_options.administration.inputkick'), required = true}
+        })
+        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu) return end
         TriggerServerEvent('qbx_admin:server:playerAdministration', selected, selectedPlayer, input[1])
         lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu)
     elseif selected == 2 then
         local input = lib.inputDialog(selectedPlayer.name, {
-            { type = 'input', label = locale('player_options.administration.inputkick'), placeholder = 'VDM'},
+            { type = 'input', label = locale('player_options.administration.inputkick'), placeholder = 'VDM', required = true},
             { type = 'number', label = locale('player_options.administration.input1ban')},
             { type = 'number', label = locale('player_options.administration.input2ban')},
             { type = 'number', label = locale('player_options.administration.input3ban')}
         })
-        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_general_menu) return end if not input[1] or not input[2] and not input[3] and not input[4] then return end
+        if not input then lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_general_menu) return end if not input[2] and not input[3] and not input[4] then return end
         TriggerServerEvent('qbx_admin:server:playerAdministration', selected, selectedPlayer, input)
         lib.showMenu('qbx_adminmenu_player_administration_menu', MenuIndexes.qbx_adminmenu_player_administration_menu)
     else
