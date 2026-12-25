@@ -28,6 +28,11 @@ lib.registerMenu({
     end
 end)
 
+-- ox_lib renders these texts as Markdown and turns even escaped web addresses into links
+function EscapeMarkdown(text)
+    return (tostring(text):gsub('%s+', ' '):gsub('%p', '\u{200B}\\%0'))
+end
+
 function CloseMenu(isFullMenuClose, keyPressed, previousMenu)
     if isFullMenuClose or not keyPressed or keyPressed == 'Escape' then
         lib.hideMenu(false)
