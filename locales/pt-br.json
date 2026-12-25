@@ -4,7 +4,8 @@
     "dev_menu": "Opções de Desenvolvedor",
     "main_menu": "Menu de Administrador",
     "players_menu": "Jogadores Online",
-    "server_menu": "Gerenciar Servidor"
+    "server_menu": "Gerenciar Servidor",
+    "reports_menu": "Denúncias"
   },
   "main_options": {
     "label1": "Opções de Administrador",
@@ -16,7 +17,9 @@
     "label4": "Veículos",
     "desc4": "Tudo sobre veículos aqui",
     "label5": "Opções de Desenvolvedor",
-    "desc5": "Opções úteis para um desenvolvedor"
+    "desc5": "Opções úteis para um desenvolvedor",
+    "label6": "Denúncias Pendentes",
+    "desc6": "Gerencie as denúncias pendentes"
   },
   "admin_options": {
     "label1": "Noclip",
@@ -145,7 +148,12 @@
     "blips_activated": "Blips ativados",
     "names_activated": "Nomes ativados",
     "coords_copied": "Coordenadas copiadas para a área de transferência",
-    "heading_copied": "Cabeçalho copiado para a área de transferência"
+    "heading_copied": "Cabeçalho copiado para a área de transferência",
+    "report_sent": "A denúncia foi enviada",
+    "new_report": "Uma nova denúncia foi recebida",
+    "sent_report_reply": "Sua resposta foi enviada",
+    "report_load": "%s denúncia(s) carregada(s)",
+    "report_claimed_by": "A denúncia #%s foi assumida por %s"
   },
   "error": {
     "no_perms": "Você não tem permissão para fazer isso",
@@ -153,6 +161,13 @@
     "names_deactivated": "Nomes desativados",
     "stash_not_found": "Não existe nenhum esconderijo com esse nome",
     "player_not_online": "Este jogador não está online",
-    "inventory_unavailable": "Este inventário não pode ser aberto agora, talvez esteja em uso"
+    "inventory_unavailable": "Este inventário não pode ser aberto agora, talvez esteja em uso",
+    "no_report_reply": "Falha ao enviar a resposta porque não há mensagem",
+    "no_reports": "Não há denúncias pendentes para carregar",
+    "not_optin": "Você não está ativo no serviço de administrador. (/optin para alternar)"
+  },
+  "report_options": {
+    "label1": "ID da denúncia: %s | Remetente: %s",
+    "desc1": "Clique para ver as opções da denúncia"
   }
 }

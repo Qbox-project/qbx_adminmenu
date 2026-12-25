@@ -4,7 +4,8 @@
     "admin_menu": "Administrátorské Možnosti",
     "server_menu": "Správa Serveru",
     "dev_menu": "Vývojářské Možnosti",
-    "players_menu": "Online Hráči"
+    "players_menu": "Online Hráči",
+    "reports_menu": "Hlášení"
   },
   "main_options": {
     "label1": "Administrátorské Možnosti",
@@ -16,7 +17,9 @@
     "label4": "Vozidla",
     "desc4": "Vše o vozidlech zde",
     "desc5": "Možnosti užitečné pro vývojáře",
-    "label5": "Vývojářské Možnosti"
+    "label5": "Vývojářské Možnosti",
+    "label6": "Čekající Hlášení",
+    "desc6": "Správa čekajících hlášení"
   },
   "admin_options": {
     "label1": "Noclip",
@@ -145,7 +148,12 @@
     "blips_activated": "Blipy aktivovány",
     "names_activated": "Jména aktivována",
     "coords_copied": "Souřadnice zkopírovány do schránky",
-    "heading_copied": "Směr zkopírován do schránky"
+    "heading_copied": "Směr zkopírován do schránky",
+    "report_sent": "Hlášení bylo odesláno",
+    "new_report": "Bylo přijato nové hlášení",
+    "sent_report_reply": "Vaše odpověď byla odeslána",
+    "report_load": "Načtená hlášení: %s",
+    "report_claimed_by": "Hlášení #%s si převzal %s"
   },
   "error": {
     "no_perms": "Nemáte oprávnění k provedení této akce",
@@ -153,6 +161,13 @@
     "names_deactivated": "Jména deaktivována",
     "stash_not_found": "Schovávka s tímto názvem neexistuje",
     "player_not_online": "Tento hráč není online",
-    "inventory_unavailable": "Tento inventář teď nelze otevřít, možná se právě používá"
+    "inventory_unavailable": "Tento inventář teď nelze otevřít, možná se právě používá",
+    "no_report_reply": "Odpověď nelze odeslat, protože neobsahuje žádnou zprávu",
+    "no_reports": "Žádná čekající hlášení k načtení",
+    "not_optin": "Nejste přihlášeni do administrátorské služby. (přepnete pomocí /optin)"
+  },
+  "report_options": {
+    "label1": "ID hlášení: %s | Odesílatel: %s",
+    "desc1": "Kliknutím zobrazíte možnosti hlášení"
   }
 }

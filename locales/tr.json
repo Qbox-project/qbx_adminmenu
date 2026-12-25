@@ -163,6 +163,7 @@
     "no_reports": "Yüklenecek bekleyen rapor yok",
     "stash_not_found": "Bu isimde bir depo yok",
     "player_not_online": "Bu oyuncu çevrimiçi değil",
-    "inventory_unavailable": "Bu envanter şu anda açılamıyor, kullanımda olabilir"
+    "inventory_unavailable": "Bu envanter şu anda açılamıyor, kullanımda olabilir",
+    "not_optin": "Yönetici görevine katılmadın. (değiştirmek için /optin)"
   }
 }

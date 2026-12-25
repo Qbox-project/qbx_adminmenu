@@ -4,7 +4,8 @@
     "admin_menu": "Admin-Alternativ",
     "server_menu": "Hantera server",
     "dev_menu": "Utvecklar-Alternativ",
-    "players_menu": "Online-spelare"
+    "players_menu": "Online-spelare",
+    "reports_menu": "Rapporter"
   },
   "main_options": {
     "label1": "Admin-Alternativ",
@@ -16,7 +17,9 @@
     "label4": "Fordon",
     "desc4": "Allt om fordon här",
     "label5": "Utvecklaralternativ",
-    "desc5": "Alternativ som är praktiska för en utvecklare"
+    "desc5": "Alternativ som är praktiska för en utvecklare",
+    "label6": "Väntande rapporter",
+    "desc6": "Hantera väntande rapporter"
   },
   "admin_options": {
     "label1": "Noclip",
@@ -143,7 +146,14 @@
   },
   "success": {
     "blips_activated": "Blips aktiverad",
-    "names_activated": "Names aktiverad"
+    "names_activated": "Names aktiverad",
+    "coords_copied": "Koordinater kopierade till urklipp",
+    "heading_copied": "Heading kopierad till urklipp",
+    "report_sent": "Rapporten har skickats",
+    "new_report": "En ny rapport har tagits emot",
+    "sent_report_reply": "Ditt svar har skickats",
+    "report_load": "%s rapport(er) laddade",
+    "report_claimed_by": "Rapport #%s togs av %s"
   },
   "error": {
     "no_perms": "Du har inte tillstånd att göra detta",
@@ -151,6 +161,13 @@
     "names_deactivated": "Names inaktiverad",
     "stash_not_found": "Det finns ingen stash med det namnet",
     "player_not_online": "Den här spelaren är inte online",
-    "inventory_unavailable": "Det här inventariet kan inte öppnas just nu, det kanske används"
+    "inventory_unavailable": "Det här inventariet kan inte öppnas just nu, det kanske används",
+    "no_report_reply": "Svaret kunde inte skickas eftersom det saknar meddelande",
+    "no_reports": "Det finns inga väntande rapporter att ladda",
+    "not_optin": "Du är inte anmäld till admintjänst. (/optin för att växla)"
+  },
+  "report_options": {
+    "label1": "Rapport-ID: %s | Avsändare: %s",
+    "desc1": "Klicka för att visa rapportalternativ"
   }
 }
