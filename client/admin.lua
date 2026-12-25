@@ -313,8 +313,16 @@ RegisterNetEvent('qbx_admin:client:names', function()
     end
 end)
 
+local shownPlayers = {}
+
 RegisterNetEvent('qbx_admin:client:Show', function()
     local players = lib.callback.await('qbx_admin:server:getPlayers', false)
+    if not players then
+        showBlips, showNames, netCheck1, netCheck2 = false, false, false, false
+        players = shownPlayers
+    end
+    shownPlayers = players
+
     for _, player in pairs(players) do
         local playerId = GetPlayerFromServerId(player.id)
         local ped = GetPlayerPed(playerId)
